@@ -24,6 +24,30 @@
           "value": "这一猜想将按重数计的素因子个数的奇偶性与二次特征结合，考察所得部分和从首项起是否始终严格为负。"
         }
       },
+      "review": {
+        "boundary_cases": "At the cutoff one the lone term is negative one. At nonintegral cutoffs the finite sum uses the floor. Multiples of seven contribute zero.",
+        "correspondence": {
+          "conclusion": "The integer sum of the signed character values is strictly less than zero for every admissible cutoff.",
+          "correspondence": "The natural floor gives the inclusive upper index, the factor count gives the exponent and the residue table agrees with the Kronecker character.",
+          "definitions": "The summation uses the multiplicity-counting prime factor function in the exponent and the Kronecker character of discriminant negative seven as the weight.",
+          "hypotheses": "The cutoff is real and starts at one, inclusive. All summation indices are positive integers no larger than that cutoff.",
+          "reviewer": "site-review-ttBrFzD7yFso_RiK0o048WyxKZdEyYozQq6_yoM17Kw",
+          "scope": "The frozen proposition corresponds to the negative seven assertion explicitly made by Sun in Conjecture One dot Three on page nine.",
+          "source_statement": "Page nine of Sun’s thirteenth arXiv version gives the strict negativity assertion for discriminant negative seven at every cutoff at least one."
+        },
+        "dependencies": "The correspondence uses elementary prime factorization, the natural floor rule, quadratic reciprocity and the supplementary law for the denominator two.",
+        "domains": "The cutoff is real, the indices are natural numbers restricted to positive values and the summands and sum lie in the integers.",
+        "evidence": {
+          "audit_sha256": "e0b7fbefd72926ba80f6eea1a3efaa5b76477e9f3986c3e938023b2e8b8d019b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e6bdf136e99c6ed2833c36396ea15c081acdd4032355cfbbc411a84a19d1a680"
+        },
+        "nonvacuity": "The allowed cutoff interval contains one and arbitrarily large real numbers. Every admissible summation interval contains the index one.",
+        "preparer": "site-publication-a070cbc22622c11ae3c69edd44908fdbecbd97c6",
+        "reviewer": "site-review-ttBrFzD7yFso_RiK0o048WyxKZdEyYozQq6_yoM17Kw",
+        "source_sha256": "cfaad3d54601f67c45118fe98263b45ad777aa46aaa3c60008c52410b3badade",
+        "target_digest": "a55e2617398f01efe71a97d60eeb1928b124bba696f47ec766c699389f075a0c"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "a070cbc22622c11ae3c69edd44908fdbecbd97c6",
         "sha256": "cfaad3d54601f67c45118fe98263b45ad777aa46aaa3c60008c52410b3badade"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a55e2617398f01efe71a97d60eeb1928b124bba696f47ec766c699389f075a0c"
     }
   }

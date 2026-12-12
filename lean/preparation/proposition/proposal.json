@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The cutoff $x$ is real and satisfies $x\\ge 1$.",
+      "id": "real-cutoff",
+      "lean_fragment": "  ∀ x : ℝ, 1 ≤ x →\n    Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, $\\Omega(n)$ counts its prime factors with multiplicity, with $\\Omega(1)=0$.",
+      "id": "factor-count-and-sign",
+      "lean_fragment": "(-1 : ℤ) ^ (n - ArithmeticFunction.cardFactors n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The factor $\\left(\\frac{-7}{n}\\right)$ is the Kronecker symbol.",
+      "id": "kronecker-weight",
+      "lean_fragment": "private def sunKroneckerNegSeven (n : ℕ) : ℤ :=\n  let r := n % 7\n  if r = 0 then 0\n  else if r = 1 ∨ r = 2 ∨ r = 4 then 1\n  else -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the sum\n$$\nS_{-7}(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\ n\\le x}}\n(-1)^{n-\\Omega(n)}\\left(\\frac{-7}{n}\\right).\n$$\nProve or disprove that $S_{-7}(x)<0$ for every real $x\\ge 1$.",
+      "id": "weighted-sum-strict-negativity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ x : ℝ, 1 ≤ x →\n    Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)\n      (fun n => (-1 : ℤ) ^ (n - ArithmeticFunction.cardFactors n) *\n        sunKroneckerNegSeven n) < 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a070cbc22622c11ae3c69edd44908fdbecbd97c6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the negative seven assertion with an inclusive integer summation range and a residue table for the character. It states the strict inequality for every admissible real cutoff.",
+      "credit": "Zhi-Wei Sun proposed this assertion, motivated by computation, in Conjecture One dot Three on page nine of the thirteenth arXiv version of On a Pair of Zeta Functions, dated October twenty, two thousand sixteen.",
+      "motivation": "Sun asks whether a quadratic character weighted sum stays strictly negative at every real cutoff from one onward. The sign in each summand is determined by the difference between the index and its prime factor count with multiplicity.",
+      "statement": "Define the sum\n$$\nS_{-7}(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\ n\\le x}}\n(-1)^{n-\\Omega(n)}\\left(\\frac{-7}{n}\\right).\n$$\nProve or disprove that $S_{-7}(x)<0$ for every real $x\\ge 1$.",
+      "title": "Sun’s strict negativity conjecture for the Kronecker-weighted sum of discriminant negative seven"
+    },
+    "zh": {
+      "contribution": "形式化陈述保留判别式负七这一项，以包含端点的整数区间表示求和范围，以模七剩余类表表示相应的二次特征，并要求每个允许的实截点都满足严格负性。",
+      "credit": "孙智伟根据计算提出了这一断言，见其论文《一对泽塔函数》二〇一六年十月二十日发布的第十三版预印本第九页猜想一点三。",
+      "motivation": "孙智伟考察二次特征加权的部分和是否从截点一开始始终严格为负。每项的符号取决于该项指标与按重数计算的素因子个数之差的奇偶性。",
+      "statement": "定义\n$$\nS_{-7}(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\ n\\le x}}\n(-1)^{n-\\Omega(n)}\\left(\\frac{-7}{n}\\right).\n$$\n证明或否证以下断言。对每个实数 $x\\ge 1$ 都有 $S_{-7}(x)<0$。",
+      "title": "孙智伟关于判别式为负七的 Kronecker 符号加权和严格为负的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031942-6C3F-SunKroneckerWeightedSumNegativeSevenIsNegative",
+  "review_scope": {
+    "boundary_cases": "At the cutoff one the lone term is negative one. At nonintegral cutoffs the finite sum uses the floor. Multiples of seven contribute zero.",
+    "correspondence": {
+      "conclusion": "The integer sum of the signed character values is strictly less than zero for every admissible cutoff.",
+      "correspondence": "The natural floor gives the inclusive upper index, the factor count gives the exponent and the residue table agrees with the Kronecker character.",
+      "definitions": "The summation uses the multiplicity-counting prime factor function in the exponent and the Kronecker character of discriminant negative seven as the weight.",
+      "hypotheses": "The cutoff is real and starts at one, inclusive. All summation indices are positive integers no larger than that cutoff.",
+      "reviewer": "site-review-ttBrFzD7yFso_RiK0o048WyxKZdEyYozQq6_yoM17Kw",
+      "scope": "The frozen proposition corresponds to the negative seven assertion explicitly made by Sun in Conjecture One dot Three on page nine.",
+      "source_statement": "Page nine of Sun’s thirteenth arXiv version gives the strict negativity assertion for discriminant negative seven at every cutoff at least one."
+    },
+    "dependencies": "The correspondence uses elementary prime factorization, the natural floor rule, quadratic reciprocity and the supplementary law for the denominator two.",
+    "domains": "The cutoff is real, the indices are natural numbers restricted to positive values and the summands and sum lie in the integers.",
+    "nonvacuity": "The allowed cutoff interval contains one and arbitrarily large real numbers. Every admissible summation interval contains the index one.",
+    "preparer": "site-publication-a070cbc22622c11ae3c69edd44908fdbecbd97c6",
+    "reviewer": "site-review-ttBrFzD7yFso_RiK0o048WyxKZdEyYozQq6_yoM17Kw",
+    "source_sha256": "cfaad3d54601f67c45118fe98263b45ad777aa46aaa3c60008c52410b3badade",
+    "target_digest": "a55e2617398f01efe71a97d60eeb1928b124bba696f47ec766c699389f075a0c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page nine, Conjecture One dot Three, the strict negativity assertion for discriminant negative seven.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed this assertion on the basis of computation. The paragraph introducing the conjecture gives no numerical cutoff for this discriminant.",
+    "revision": "a070cbc22622c11ae3c69edd44908fdbecbd97c6",
+    "sha256": "cfaad3d54601f67c45118fe98263b45ad777aa46aaa3c60008c52410b3badade"
+  },
+  "source_digest": "cfaad3d54601f67c45118fe98263b45ad777aa46aaa3c60008c52410b3badade",
+  "sources": {
+    "README.md": {
+      "sha256": "cfaad3d54601f67c45118fe98263b45ad777aa46aaa3c60008c52410b3badade"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The Kronecker symbol with numerator negative seven at positive denominators. -/\nprivate def sunKroneckerNegSeven (n : ℕ) : ℤ :=\n  let r := n % 7\n  if r = 0 then 0\n  else if r = 1 ∨ r = 2 ∨ r = 4 then 1\n  else -1\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, 1 ≤ x →\n    Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)\n      (fun n => (-1 : ℤ) ^ (n - ArithmeticFunction.cardFactors n) *\n        sunKroneckerNegSeven n) < 0\n",
+    "state": "preparing",
+    "target_digest": "a55e2617398f01efe71a97d60eeb1928b124bba696f47ec766c699389f075a0c"
+  },
+  "target_id": "proposition"
+}

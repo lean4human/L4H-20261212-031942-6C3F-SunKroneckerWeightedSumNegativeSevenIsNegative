@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The real cutoff one includes the term of index one. Every real cutoff from one up to but excluding two includes that same single term.",
+      "clause": "real-cutoff",
+      "conclusion": "The inequality is evaluated at the same finite index set as in the paper, because a natural index is at most the cutoff exactly when it is at most its floor.",
+      "definitions": "The natural floor is the greatest natural number at most a nonnegative real, so taking the closed natural interval preserves the upper bound.",
+      "dependencies": "This identification uses the floor comparison with natural numbers and the definition of the inclusive finite interval.",
+      "hypotheses": "A real cutoff is admissible exactly when it is at least one. No integrality condition is imposed on that real variable.",
+      "nonvacuity": "The real number one satisfies the premise, and every admissible floor is at least one, making the interval nonempty.",
+      "quantifiers": "The binder ranges over every real cutoff, and the natural index ranges over the positive integers through that cutoff.",
+      "scope_and_credit": "The lower cutoff comes from the shared quantifier following the first three inequalities in Sun’s Conjecture One dot Three on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one the prime factorization is empty, the count is zero and the power is negative one. At four the count is two and the power is positive one.",
+      "clause": "factor-count-and-sign",
+      "conclusion": "The natural subtraction therefore gives the ordinary nonnegative difference in the paper and the integer power has the sign specified by that difference.",
+      "definitions": "The arithmetic function cardFactors counts prime factors with multiplicity. The displayed exponent subtracts that count from the index and raises negative one to the result.",
+      "dependencies": "The comparison with ordinary subtraction uses the positive integer prime factorization and Mathlib’s multiplicity-counting arithmetic function.",
+      "hypotheses": "For a positive input, each prime factor is at least two, so the input is at least two to the power of the factor count and hence at least one plus that count.",
+      "nonvacuity": "The interval contains one for every admissible cutoff, so the empty factorization case appears in every partial sum.",
+      "quantifiers": "The summand applies the same prime-factor count and sign rule to every natural index in the positive finite interval.",
+      "scope_and_credit": "The abstract and introduction specify the multiplicity convention. The exponent retains both the index parity and the parity of its factor count in Sun’s definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one the weight is one. At two the Kronecker supplementary law gives one since negative seven is one modulo eight. At multiples of seven the weight is zero.",
+      "clause": "kronecker-weight",
+      "conclusion": "At an odd prime other than seven, quadratic reciprocity and the sign law identify the Kronecker symbol with the Legendre symbol modulo seven. Both sides are multiplicative in a positive denominator, so the table extends from primes to every such denominator.",
+      "definitions": "The table assigns zero to residue zero, positive one to residues one, two and four, and negative one to residues three, five and six. These are precisely the Legendre symbol values modulo seven.",
+      "dependencies": "The correspondence uses quadratic reciprocity, its supplementary laws and multiplicativity. Lean stores the resulting character by its complete residue table.",
+      "hypotheses": "The numerator is fixed to negative seven, a discriminant congruent to one modulo four. The interval restricts all denominators to positive naturals.",
+      "nonvacuity": "The first summand has weight one. Indices two, three and seven also exercise a positive, negative and zero weight respectively when those indices enter the sum.",
+      "quantifiers": "The same table applies to every positive natural denominator occurring in every admissible partial sum.",
+      "scope_and_credit": "Sun specifies the Kronecker symbol in the definition on page nine. The residue table specializes that definition to the negative seven assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the initial cutoff the sum is negative one. At integer cutoffs the term of that index is included, and between successive integers the partial sum is constant.",
+      "clause": "weighted-sum-strict-negativity",
+      "conclusion": "Lean compares the signed sum strictly with zero in the same direction as the paper. This is the positive formulation of Sun’s conjectured assertion, whose negation is the disproof target.",
+      "definitions": "Each summand multiplies an integer power of negative one by the integer character value for that index. Their finite sum is an integer.",
+      "dependencies": "Mathlib supplies the real and integer types, natural floor, multiplicity of prime factors and finite sums. The local character definition supplies the weights.",
+      "hypotheses": "The premise on the real cutoff is inclusive at one. Fixing the discriminant determines a single character throughout the sum.",
+      "nonvacuity": "The premise holds at one and at arbitrarily large real cutoffs. Each of these cutoffs gives a specified finite partial sum.",
+      "quantifiers": "For every real cutoff at least one, the finite sum over each positive natural index through the floor must be strictly negative.",
+      "scope_and_credit": "Sun states the negative seven inequality explicitly alongside the negative four and negative eight inequalities. The other discriminants have their own separately stated assertions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e6bdf136e99c6ed2833c36396ea15c081acdd4032355cfbbc411a84a19d1a680",
+  "repository": "lean4human/L4H-20261212-031942-6C3F-SunKroneckerWeightedSumNegativeSevenIsNegative",
+  "reviewer_operation": "site-review-ttBrFzD7yFso_RiK0o048WyxKZdEyYozQq6_yoM17Kw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The abstract defines the prime factor count with multiplicity. Page nine supplies the entire summand, identifies the Kronecker weight and states strict negativity for the negative seven discriminant at every cutoff at least one. The four reviewed clauses cover the real cutoff, finite summation domain, signed power, fixed quadratic character and strict inequality. The original explicitly states the negative seven inequality as a separate member of the first group of assertions.",
+  "source_digest": "cfaad3d54601f67c45118fe98263b45ad777aa46aaa3c60008c52410b3badade",
+  "target_id": "proposition"
+}
