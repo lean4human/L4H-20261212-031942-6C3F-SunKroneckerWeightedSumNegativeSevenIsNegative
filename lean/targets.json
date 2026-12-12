@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-031942-6C3F-SunKroneckerWeightedSumNegativeSevenIsNegative",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the sum\n$$\nS_{-7}(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\ n\\le x}}\n(-1)^{n-\\Omega(n)}\\left(\\frac{-7}{n}\\right).\n$$\nProve or disprove that $S_{-7}(x)<0$ for every real $x\\ge 1$.",
+          "title": "Sun’s strict negativity conjecture for the Kronecker-weighted sum of discriminant negative seven",
+          "value": "This is a fixed-sign question for a summatory function that combines the parity of a prime-factor count with a quadratic character. It asks for strict negativity at every cutoff, including the initial partial sums."
+        },
+        "zh": {
+          "statement": "定义\n$$\nS_{-7}(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\ n\\le x}}\n(-1)^{n-\\Omega(n)}\\left(\\frac{-7}{n}\\right).\n$$\n证明或否证以下断言。对每个实数 $x\\ge 1$ 都有 $S_{-7}(x)<0$。",
+          "title": "孙智伟关于判别式为负七的 Kronecker 符号加权和严格为负的猜想",
+          "value": "这一猜想将按重数计的素因子个数的奇偶性与二次特征结合，考察所得部分和从首项起是否始终严格为负。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page nine, Conjecture One dot Three, the strict negativity assertion for discriminant negative seven.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun posed this assertion on the basis of computation. The paragraph introducing the conjecture gives no numerical cutoff for this discriminant.",
+        "revision": "a070cbc22622c11ae3c69edd44908fdbecbd97c6",
+        "sha256": "cfaad3d54601f67c45118fe98263b45ad777aa46aaa3c60008c52410b3badade"
+      },
+      "state": "preparing",
+      "target_digest": "a55e2617398f01efe71a97d60eeb1928b124bba696f47ec766c699389f075a0c"
+    }
+  }
 }
